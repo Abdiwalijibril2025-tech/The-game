@@ -1,0 +1,27 @@
+import random
+
+print("🎲 Welcome to Treasure Hunt! 🎲")
+print("Reach 20 steps to find the treasure chest!\n")
+
+position = 0
+
+while position < 20:
+    input("Press ENTER to roll the dice...")
+    roll = random.randint(1, 6)
+    position += roll
+    print(f"You rolled a {roll}! You are now on step {position}.")
+
+    # special events
+    if position == 5:
+        print("Oh no! You fell into a trap. Go back 2 steps.")
+        position -= 2
+    elif position == 10:
+        print("Lucky spot! Move ahead 3 steps.")
+        position += 3
+    elif position == 15:
+        print("Swamp! You lose a turn.")
+        input("Press ENTER to skip your turn...")
+
+    if position >= 20:
+        print("\n🎉 Congratulations! You found the treasure chest! 🏆")
+        break
